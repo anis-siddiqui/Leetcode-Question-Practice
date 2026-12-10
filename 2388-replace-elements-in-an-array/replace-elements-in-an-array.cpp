@@ -9,6 +9,7 @@ public:
             if(f.find(operations[j][0])!=f.end()){
                 nums[f[operations[j][0]]] = operations[j][1];
                 f[operations[j][1]] = f[operations[j][0]];
+                f.erase(operations[j][0]);
             }
         }
         return nums;
