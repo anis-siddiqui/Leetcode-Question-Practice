@@ -1,11 +1,14 @@
 class Solution {
 public:
     long long maxProduct(vector<int>& nums) {
-        sort(nums.begin(),nums.end());
-        int n = nums.size();
-        long long neg = 1LL*nums[0]*nums[1]*100000LL;
-        long long pos = 1LL*nums[n-1]*nums[n-2]*100000LL;
-        long long mix = -1LL*nums[0]*nums[n-1]*100000LL;
-        return max(pos,max(neg,mix));
+        long long m1=0,m2=0;
+        for(int x: nums){
+            int v = abs(x);
+            if(v>m1){
+                m2=m1;
+                m1=v;
+            }else if(v>m2) m2=v;
+        }
+        return m1*m2*100000LL;
     }
 };
