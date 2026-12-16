@@ -1,18 +1,17 @@
 class Solution {
 public:
     vector<int> findThePrefixCommonArray(vector<int>& A, vector<int>& B) {
-        vector<int> C;
-        unordered_set<int> a;
-        unordered_set<int> b;
-        for(int i=0; i<A.size(); i++){
-            int x = 0;
-            a.insert(A[i]);
-            b.insert(B[i]);
-            for(int i: a){
-                if(b.find(i)!=b.end()) x++;
+        vector<int> ans;
+        int n = A.size();
+        for(int i=0; i<n; i++){
+            int count=0;
+            for(int j=0; j<=i; j++){
+                for(int k=0; k<=i; k++){
+                    if(A[j]==B[k]) count++;
+                }
             }
-            C.push_back(x);
+            ans.push_back(count);
         }
-        return C;
+        return ans;
     }
 };
